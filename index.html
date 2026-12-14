@@ -578,10 +578,10 @@
             .hero-image-wrap::after {
                 background: linear-gradient(
                     0deg,
-                    rgba(210, 233, 255, 0.97) 0%,
-                    rgba(210, 233, 255, 0.86) 42%,
-                    rgba(210, 233, 255, 0.42) 75%,
-                    rgba(210, 233, 255, 0.05) 100%
+                    rgba(221, 246, 242, 0.97) 0%,
+                    rgba(221, 246, 242, 0.86) 42%,
+                    rgba(221, 246, 242, 0.42) 75%,
+                    rgba(221, 246, 242, 0.05) 100%
                 );
             }
 
@@ -1872,7 +1872,7 @@ county-frame            color: #1d5963;
                 position: relative;
                 display: block;
                 overflow: hidden;
-                background: #d2e9ff;
+                background: #DDF6F2;
             }
 
             /* 圖片集中在上半部，避免手機畫面把照片裁切得太嚴重 */
@@ -1895,10 +1895,10 @@ county-frame            color: #1d5963;
             .home-hero .hero-image-wrap::after {
                 background: linear-gradient(
                     to bottom,
-                    rgba(210, 233, 255, 0) 0%,
-                    rgba(210, 233, 255, .08) 42%,
-                    rgba(210, 233, 255, .78) 78%,
-                    #d2e9ff 100%
+                    rgba(221, 246, 242, 0) 0%,
+                    rgba(221, 246, 242, .08) 42%,
+                    rgba(221, 246, 242, .78) 78%,
+                    #DDF6F2 100%
                 );
             }
 
@@ -1986,7 +1986,7 @@ county-frame            color: #1d5963;
                 width: 100%;
                 height: auto;
                 overflow: visible;
-                background: #d2e9ff;
+                background: #DDF6F2;
             }
 
             .home-hero .hero-image {
@@ -2002,10 +2002,10 @@ county-frame            color: #1d5963;
             .home-hero .hero-image-wrap::after {
                 background: linear-gradient(
                     to bottom,
-                    rgba(210, 233, 255, 0) 0%,
-                    rgba(210, 233, 255, 0.04) 60%,
-                    rgba(210, 233, 255, 0.78) 88%,
-                    #d2e9ff 100%
+                    rgba(221, 246, 242, 0) 0%,
+                    rgba(221, 246, 242, 0.04) 60%,
+                    rgba(221, 246, 242, 0.78) 88%,
+                    #DDF6F2 100%
                 );
             }
 
@@ -3061,7 +3061,7 @@ county-frame            color: #1d5963;
                 height: 66.6667vw;
                 max-height: none;
                 overflow: hidden;
-                background: #d2e9ff;
+                background: #DDF6F2;
             }
 
             #topFeatureCarousel .top-feature-slide:first-child .hero-background-image,
@@ -3117,6 +3117,118 @@ county-frame            color: #1d5963;
             #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
                 transform: translate(var(--people-x), var(--people-y))
                            scale(var(--people-scale));
+            }
+        }
+    </style>
+
+
+
+    <!-- ===== 手機版主視覺與影片比例修正：維持桌機排版，不變形 ===== -->
+    <style>
+        @media (max-width: 800px) {
+            /* 手機主視覺沿用桌機的滿版背景＋文字疊合排版 */
+            #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+                display: flex;
+                align-items: center;
+                position: relative;
+                width: 100%;
+                min-height: 560px;
+                height: calc(100vh - 70px);
+                max-height: 850px;
+                overflow: hidden;
+                background: #DDF6F2;
+                --people-scale: 0.80;
+                --people-x: 18%;
+                --people-y: 14%;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                background: #DDF6F2;
+            }
+
+            /* 背景與人物都使用桌機的滿版裁切方式，避免上下堆疊 */
+            #topFeatureCarousel .top-feature-slide:first-child .hero-background-image {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center center;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 104%;
+                object-fit: cover;
+                object-position: center center;
+            }
+
+            /* 文字恢復桌機的左側疊合位置與尺寸 */
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+                position: relative;
+                z-index: 3;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                width: min(58%, 760px);
+                min-width: 0;
+                margin-right: auto;
+                padding: 52px clamp(28px, 7vw, 110px);
+                animation: none;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-site-name {
+                margin-bottom: 24px;
+                font-size: 14px;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1 {
+                margin-bottom: 22px;
+                font-size: clamp(30px, 4vw, 54px);
+                line-height: 1.4;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy p {
+                font-size: 15px;
+                line-height: 2.05;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-read-more {
+                margin-top: 28px;
+            }
+
+            /* 主視覺漸層恢復桌機的左右方向 */
+            #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap::after {
+                background: linear-gradient(
+                    to right,
+                    rgba(220, 245, 255, 0.96) 0%,
+                    rgba(220, 245, 255, 0.78) 35%,
+                    rgba(220, 245, 255, 0.35) 65%,
+                    rgba(220, 245, 255, 0.12) 100%
+                );
+            }
+
+            /* 影片容器與桌機同寬，影片固定維持 16:9，不拉長、不壓扁 */
+            .video-container {
+                width: 85%;
+            }
+
+            .video-slide iframe {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                border: 0;
             }
         }
     </style>
