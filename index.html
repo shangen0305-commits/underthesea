@@ -307,17 +307,18 @@
             background: #B5EBFF;
         }
 
-        .hero-image-wrap::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to right,
-                #B5EBFF 0%,
-                rgba(210, 233, 255, 0.7) 40%,
-                transparent 100%
-            );
-        }
+       .hero-image-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+        to right,
+        rgba(220, 245, 255, 0.96) 0%,
+        rgba(220, 245, 255, 0.78) 35%,
+        rgba(220, 245, 255, 0.35) 65%,
+        rgba(220, 245, 255, 0.12) 100%
+        );
+        }  
 
         .hero-image {
             display: block;
@@ -562,7 +563,7 @@
         @media (max-width: 800px) {
             .home-hero {
                 height: auto;
-                min-height: 1040px;
+                min-height:0;
                 max-height: none;
                 align-items: flex-start;
             }
@@ -753,21 +754,21 @@
 
         /* 蛤蠣框圖 */
         .frame-clam {
-            --frame-scale: 2.55;
+            --frame-scale: 2.50;
             --frame-x: -9px;
             --frame-y: -5px;
         }
 
         /* 蝦子框圖 */
         .frame-shrimp {
-            --frame-scale: 2.35;
+            --frame-scale: 2.30;
             --frame-x: 0px;
             --frame-y: -2px;
         }
 
         /* 魚框圖 */
         .frame-fish {
-            --frame-scale: 2.60;
+            --frame-scale: 2.55;
             --frame-x: 15px;
             --frame-y: 5px;
         }
@@ -778,7 +779,7 @@
 
         .fisheries-card h3 {
             margin-bottom: 8px;
-            color: #1d5963;
+county-frame            color: #1d5963;
             font-family: "我的網站字體", "Noto Sans TC", sans-serif;
             font-size: 21px;
         }
@@ -1208,7 +1209,7 @@
         }
 
         /* ==================================================
-           第三板塊：紀實影片
+           第三板塊：新聞報導
            ================================================== */
         .documentary-section {
             background: #f0faff;
@@ -1612,7 +1613,7 @@
             animation-delay: -1.6s;
         }
 
-        /* 紀實影片區：大小與位置刻意錯開，並用重複圖案串起整體 */
+        /* 新聞報導區：大小與位置刻意錯開，並用重複圖案串起整體 */
         .documentary-section .fish-illustration {
             width: 106px;
             top: 35px;
@@ -1776,11 +1777,345 @@
             }
         }
 
+   /* ==================================================
+           第四板塊：關於我們
+           ================================================== */
+        .about-section {
+            padding: 78px 8% 88px;
+            background: linear-gradient(180deg, #e7f6ff 0%, #f0faff 100%);
+            text-align: center;
+        }
+        .about-heading { margin-bottom: 42px; }
+        .about-en-title {
+            margin-bottom: 10px;
+            color: #62849a;
+            font-size: 15px;
+            letter-spacing: 4px;
+        }
+        .about-heading h2 {
+            margin-bottom: 14px;
+            color: #1d5963;
+            font-family: "我的網站字體", "Noto Sans TC", sans-serif;
+            font-size: 42px;
+        }
+        .about-heading p {
+            color: #62849a;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+        .member-grid {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px 28px;
+        }
+        .member-card {
+            padding: 22px 18px 24px;
+            border: 1px solid rgba(195, 232, 255, .9);
+            border-radius: 22px;
+            background: rgba(255,255,255,.92);
+            box-shadow: 0 10px 28px rgba(69, 146, 185, .10);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .member-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 34px rgba(69, 146, 185, .16);
+        }
+        .member-photo {
+            display: block;
+            width: min(100%, 220px);
+            aspect-ratio: 1 / 1;
+            margin: 0 auto 18px;
+            border: 5px solid #e4f5ff;
+            border-radius: 50%;
+            background: #d9edf7;
+            object-fit: cover;
+        }
+        .member-card h3 {
+            margin-bottom: 7px;
+            color: #1d5963;
+            font-family: "我的網站字體", "Noto Sans TC", sans-serif;
+            font-size: 21px;
+        }
+        .member-role {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: #e7f6ff;
+            color: #3979a8;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 800px) {
+            .about-section { padding: 62px 6% 70px; }
+            .about-heading h2 { font-size: 32px; }
+            .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+            .member-card { padding: 18px 12px 20px; }
+            .member-photo { width: min(100%, 180px); }
+        }
+        @media (max-width: 420px) {
+            .member-grid { gap: 16px 10px; }
+            .member-card { padding: 14px 8px 17px; border-radius: 16px; }
+            .member-photo { border-width: 3px; margin-bottom: 13px; }
+            .member-card h3 { font-size: 17px; }
+            .member-role { padding: 5px 11px; font-size: 12px; }
+        }
+
+        /* ===== 首頁主視覺圖片：手機版專用排版 ===== */
+        @media (max-width: 800px) {
+            .home-hero {
+                min-height: 1080px;
+                height: auto;
+                position: relative;
+                display: block;
+                overflow: hidden;
+                background: #d2e9ff;
+            }
+
+            /* 圖片集中在上半部，避免手機畫面把照片裁切得太嚴重 */
+            .home-hero .hero-image-wrap {
+                position: absolute;
+                inset: 0 0 auto;
+                width: 100%;
+                height: 440px;
+                overflow: hidden;
+            }
+
+            .home-hero .hero-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 35%;
+                transform: none;
+            }
+
+            .home-hero .hero-image-wrap::after {
+                background: linear-gradient(
+                    to bottom,
+                    rgba(210, 233, 255, 0) 0%,
+                    rgba(210, 233, 255, .08) 42%,
+                    rgba(210, 233, 255, .78) 78%,
+                    #d2e9ff 100%
+                );
+            }
+
+            .home-hero .hero-copy {
+                position: relative;
+                z-index: 3;
+                width: 100%;
+                margin: 0;
+                padding: 340px 7% 110px;
+                animation: none;
+            }
+
+            .home-hero .hero-site-name {
+                margin-bottom: 14px;
+                font-size: 12px;
+            }
+
+            .home-hero .hero-copy h1 {
+                margin-bottom: 13px;
+                font-size: clamp(26px, 7vw, 34px);
+                line-height: 1.45;
+            }
+
+            .home-hero .hero-copy p {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+
+            .home-hero .hero-read-more {
+                margin-top: 17px;
+            }
+
+            .home-hero .hero-quiz {
+                top: auto;
+                right: 6%;
+                bottom: 28px;
+                left: 6%;
+                width: 88%;
+                max-width: none;
+                margin: 0;
+                padding: 16px 18px 12px;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .home-hero {
+                min-height: 0;
+            }
+
+            .home-hero .hero-image-wrap {
+                height: 390px;
+            }
+
+            .home-hero .hero-image {
+                object-position: center 32%;
+            }
+
+            .home-hero .hero-copy {
+                padding: 305px 7% 345px;
+            }
+
+            .home-hero .hero-copy h1 {
+                font-size: 27px;
+            }
+
+            .home-hero .hero-copy p {
+                font-size: 13px;
+            }
+
+            .home-hero .hero-quiz {
+                bottom: 22px;
+                padding: 14px 15px 11px;
+            }
+        }
+
+
+        /* ===== 手機版首頁：完整顯示橫式主視覺，不裁切 ===== */
+        @media (max-width: 800px) {
+            .home-hero .hero-image-wrap {
+                position: absolute;
+                top: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                height: auto;
+                overflow: visible;
+                background: #d2e9ff;
+            }
+
+            .home-hero .hero-image {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: none;
+                object-fit: contain;
+                object-position: center;
+                transform: none;
+            }
+
+            .home-hero .hero-image-wrap::after {
+                background: linear-gradient(
+                    to bottom,
+                    rgba(210, 233, 255, 0) 0%,
+                    rgba(210, 233, 255, 0.04) 60%,
+                    rgba(210, 233, 255, 0.78) 88%,
+                    #d2e9ff 100%
+                );
+            }
+
+            /* 以橫式 16:9 圖片的高度預留文字空間 */
+            .home-hero .hero-copy {
+                padding-top: calc(56.25vw + 24px);
+            }
+        }
+
+        @media (max-width: 220px) {
+            .home-hero .hero-copy {
+                padding-top: calc(56.25vw + 20px);
+            }
+        }
+
+        /* ===== 修正手機首頁主視覺下方過大的空白 ===== */
+        @media (max-width: 800px) {
+            .home-hero {
+                min-height: 0 !important;
+                height: auto !important;
+            }
+
+            .home-hero .hero-copy {
+                padding-bottom: 40px !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .home-hero {
+                min-height: 0 !important;
+            }
+
+            .home-hero .hero-copy {
+                padding-bottom: 30px !important;
+            }
+        }
+
+        /* ===== 手機版：調整走進各地框圖大小與間距 ===== */
+@media (max-width: 600px) {
+
+    .fisheries-cards {
+        column-gap: 20px;
+        row-gap: 42px;
+    }
+
+    .county-image-wrap {
+        width: min(100%, 145px);
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+
+    .county-image-wrap .county-frame {
+        transform: scale(1.65);
+    }
+
+    /* 烏魚框圖 */
+    .frame-roe {
+        --frame-scale: 1.65;
+        --frame-x: 0px;
+        --frame-y: 0px;
+    }
+
+    /* 蛤蠣框圖 */
+    .frame-clam {
+        --frame-scale: 1.65;
+        --frame-x: 0px;
+        --frame-y: 0px;
+    }
+
+    /* 蝦子框圖 */
+    .frame-shrimp {
+        --frame-scale: 1.65;
+        --frame-x: 0px;
+        --frame-y: 0px;
+    }
+
+    /* 魚框圖 */
+    .frame-fish {
+        --frame-scale: 1.65;
+        --frame-x: 0px;
+        --frame-y: 0px;
+    }
+}
+    
+
+    
+        /* ===== 手機版：三個區塊的說明文字分行整齊 ===== */
+        @media (max-width: 600px) {
+            .fisheries-description,
+            .quiz-heading p,
+            .about-heading p {
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: center;
+                line-height: 1.9;
+                text-wrap: balance;
+            }
+
+            /* 取消「走進各地」原本固定的換行，讓手機依畫面寬度平均分行 */
+            .fisheries-description br {
+                display: none;
+            }
+        }
+
     </style>
 </head>
 
 <body>
-
     <!-- ===== 頂部導覽列 ===== -->
     <nav class="navbar">
         <a href="index.html" class="logo">
@@ -1806,7 +2141,10 @@
                 <div class="top-feature-slide">
                     <section class="home-hero">
                         <div class="hero-image-wrap">
-                            <img class="hero-image" src="首頁圖.png" alt="浪下真相首頁主視覺">
+                            <!-- 背景圖：固定鋪滿主視覺 -->
+                            <img class="hero-image hero-background-image" src="主視覺背景.png" alt="">
+                            <!-- 人物圖：可獨立縮放與移動 -->
+                            <img class="hero-image hero-people-image" src="主視覺人物.png" alt="">
                         </div>
                         <a href="article1.html" class="hero-copy">
                             <div class="hero-site-name">浪下真相</div>
@@ -1824,7 +2162,7 @@
                 <!-- 第 2 張：漁業知識小測驗，獨立一張 -->
                 <div class="top-feature-slide top-feature-quiz-slide">
                     <div class="top-feature-quiz-card">
-                        <div class="top-feature-quiz-kicker">OCEAN QUIZ · 01</div>
+                        <div class="top-feature-quiz-kicker">QUIZ · 01</div>
                         <div class="top-feature-quiz-icon"><img src="蛤蠣插圖.png" alt="蛤蠣插圖"></div>
                         <h2>漁事知多少</h2>
                         <p>你對台灣的養殖漁業了解多少？一起挑戰有趣的漁業知識，看看自己能答對多少題！</p>
@@ -1835,7 +2173,7 @@
                 <!-- 第 3 張：魚群性格測驗，獨立一張 -->
                 <div class="top-feature-slide top-feature-quiz-slide">
                     <div class="top-feature-quiz-card">
-                        <div class="top-feature-quiz-kicker">OCEAN QUIZ · 02</div>
+                        <div class="top-feature-quiz-kicker">QUIZ · 02</div>
                         <div class="top-feature-quiz-icon"><img src="魚插圖.png" alt="魚插圖"></div>
                         <h2>海底撈撈撈</h2>
                         <p>如果你是一種魚，會是哪一種？透過幾道趣味問題，探索屬於你的魚群性格！</p>
@@ -2015,11 +2353,10 @@
 
     </section>
 
-    <!-- ===== 第三板塊：紀實影片 ===== -->
-    <section class="documentary-section">
-
-        <div class="documentary-title">
-            <div class="en-title">VIDEO</div>
+    <!-- ===== 第三板塊：新聞報導 ===== -->
+    <section class="documentary-section"id="documentary"> 
+       <div class="documentary-title">
+            <div class="en-title">NEWS VIDEO</div>
             <h2>新聞報導</h2>
             <p>透過我們的鏡頭看見漁民、產業與土地的故事。</p>
         </div>
@@ -2039,8 +2376,8 @@
             <div class="video-container">
                 <div class="video-slide active">
                     <iframe
-                        src="https://www.youtube.com/embed/你的影片ID1"
-                        title="紀實影片 1"
+                        src="https://www.youtube.com/embed/FnweZ1zmmKU?si=8NL537ipbk75d0RD"
+                        title="漁業的轉型 智慧養殖進入漁業"
                         allowfullscreen>
                     </iframe>
                 </div>
@@ -2048,7 +2385,7 @@
                 <div class="video-slide">
                     <iframe
                         src="https://www.youtube.com/embed/你的影片ID2"
-                        title="紀實影片 2"
+                        title="新聞報導 2"
                         allowfullscreen>
                     </iframe>
                 </div>
@@ -2056,7 +2393,7 @@
                 <div class="video-slide">
                     <iframe
                         src="https://www.youtube.com/embed/你的影片ID3"
-                        title="紀實影片 3"
+                        title="新聞報導 3"
                         allowfullscreen>
                     </iframe>
                 </div>
@@ -2077,7 +2414,49 @@
             <button class="video-dot" aria-label="第 3 部影片"></button>
         </div>
 
-        <a href="article7.html" class="documentary-btn">查看完整新聞</a>
+        <a href="https://www.youtube.com/@%E5%85%AD%E4%BB%99%E9%81%8E%E6%B5%B7%E8%A3%BD%E4%BD%9C%E5%9C%98%E9%9A%8A" class="documentary-btn">查看完整新聞</a>
+    </section>
+         
+         <!-- ===== 第四板塊：關於我們 ===== -->
+    <section class="about-section" id="aboutUs">
+        <div class="about-heading">
+            <div class="about-en-title">MEET OUR TEAM</div>
+            <h2>關於我們</h2>
+            <p>六仙過海製作團隊一起造浪 讓你們見證浪下的真相</p>
+        </div>
+
+        <div class="member-grid">
+            <article class="member-card">
+                <img class="member-photo" src="member1.jpg" alt="成員一照片">
+                <h3>吳尚恩</h3>
+                <div class="member-role">社群小編 網站架設 文字編輯 採訪拍攝</div>
+            </article>
+            <article class="member-card">
+                <img class="member-photo" src="member2.jpg" alt="成員二照片">
+                <h3>黃心妤</h3>
+                <div class="member-role">社群小編 網站架設 文字編輯 採訪拍攝</div>
+            </article>
+            <article class="member-card">
+                <img class="member-photo" src="member3.jpg" alt="成員三照片">
+                <h3>鄭文書</h3>
+                <div class="member-role">網站架設 文字編輯 採訪拍攝</div>
+            </article>
+            <article class="member-card">
+                <img class="member-photo" src="member4.jpg" alt="成員四照片">
+                <h3>彭昀慧</h3>
+                <div class="member-role">網站架設</div>
+            </article>
+            <article class="member-card">
+                <img class="member-photo" src="member5.jpg" alt="成員五照片">
+                <h3>張恩綺</h3>
+                <div class="member-role">剪輯攝影</div>
+            </article>
+            <article class="member-card">
+                <img class="member-photo" src="member6.jpg" alt="成員六照片">
+                <h3>陳姵甄</h3>
+                <div class="member-role">剪輯攝影</div>
+            </article>
+        </div>
     </section>
 
     <!-- ===== 遮罩 ===== -->
@@ -2121,7 +2500,11 @@
             </li>
 
             <li>
-                <a href="article7.html"><span>紀實影片</span></a>
+                <a href="#documentary"><span>新聞報導</span></a>
+            </li>
+
+            <li>
+                <a href="#aboutUs"><span>關於我們</span></a>
             </li>
         </ul>
     </aside>
@@ -2321,7 +2704,7 @@
         startQuizAutoplay();
 
         /* ==================================================
-           紀實影片輪播：保留原功能
+           新聞報導輪播：保留原功能
            ================================================== */
         const videoSlides = document.querySelectorAll(".video-slide");
         const videoDots = document.querySelectorAll(".video-dot");
@@ -2389,6 +2772,354 @@
         })();
 
     </script>
+
+    <!-- 版權頁 -->
+    <footer id="copyright" class="copyright-section">
+        <div class="copyright-container">
+            <div class="copyright-brand">
+                <h2>浪下真相</h2>
+                <p class="copyright-slogan">記錄並見證轉型力量</p>
+            </div>
+
+            <div class="copyright-bottom">
+                <p class="copyright-contact">
+                    <svg class="copyright-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>433台中市沙鹿區台灣大道七段200號</span>
+                </p>
+                <p class="copyright-contact">
+                    <svg class="copyright-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                    </svg>
+                    <span>under.thesea666</span>
+                </p>
+                <p><span class="contact-icon" aria-hidden="true">✉️</span><span>undertheseao619@gmail.comuts52024708</span></p>
+                <p>© 2026 浪下真相 All Rights Reserved.</p>
+                <p>靜宜大學大眾傳播學系畢業專題製作</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* 版權頁樣式：直式排列 */
+        .copyright-section {
+            width: 100%;
+            background: linear-gradient(135deg, #164e68, #0d3b52);
+            color: #fff;
+            padding: 48px 24px 28px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .copyright-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        .copyright-brand h2 {
+            color: #fff;
+            font-size: 32px;
+            letter-spacing: 6px;
+            margin: 0 0 10px;
+        }
+        .copyright-slogan {
+            color: #c5e5ef;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        .copyright-bottom {
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,.25);
+            padding-top: 18px;
+            color: #c5e0e9;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+        .copyright-bottom p { margin: 4px 0; }
+        .copyright-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+        .copyright-icon {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            color: #c5e0e9;
+        }
+        .instagram-icon { width: 18px; height: 18px; }
+        @media (max-width: 768px) {
+            .copyright-section { padding: 38px 18px 22px; }
+            .copyright-brand h2 { font-size: 27px; }
+        }
+
+
+
+         </style>
+
+
+
+    <!-- ===== 僅新增：第一張主視覺開場動畫，不影響其他區塊 ===== -->
+    <style>
+        /* 第一張主視覺：圖片先淡入，再依序呈現文字 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-image {
+            opacity: 0;
+            animation: heroOpeningImage 1.45s ease-out 0.12s forwards;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+            animation: none;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-site-name,
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1,
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy p,
+        #topFeatureCarousel .top-feature-slide:first-child .hero-read-more {
+            opacity: 0;
+            animation: heroOpeningText .85s cubic-bezier(.2,.7,.25,1) forwards;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-site-name {
+            animation-delay: .95s;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1 {
+            animation-delay: 1.25s;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy p {
+            animation-delay: 1.55s;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-read-more {
+            animation-delay: 1.85s;
+        }
+
+        @keyframes heroOpeningImage {
+            from {
+                opacity: 0;
+                transform: scale(1.08);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.015);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroOpeningText {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 手機版圖片原本採用自然比例，動畫結束時維持原尺寸 */
+        @media (max-width: 800px) {
+            @keyframes heroOpeningImage {
+                from {
+                    opacity: 0;
+                    transform: scale(1.04);
+                    filter: blur(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                    filter: blur(0);
+                }
+            }
+        }
+
+        /* 尊重使用者的減少動態效果設定 */
+        @media (prefers-reduced-motion: reduce) {
+            #topFeatureCarousel .top-feature-slide:first-child .hero-image,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-site-name,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy p,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-read-more {
+                opacity: 1;
+                animation: none;
+                filter: none;
+                transform: none;
+            }
+        }
+    </style>
+
+
+
+    <!-- ===== 主視覺1：雙圖層合成與人物獨立位置調整 ===== -->
+    <style>
+        /*
+          主視覺由兩張透明背景圖片組成：
+          1. 主視覺背景.webp：固定作為滿版大背景，不會跟著人物縮放。
+          2. 主視覺人物.webp：可獨立縮小、放大、左右及上下移動。
+
+          只需要修改下面的三個變數：
+          --people-scale：人物大小（0.90 = 縮小到 90%；1 = 原尺寸）
+          --people-x：人物左右位置（正值往右，負值往左）
+          --people-y：人物上下位置（正值往下，負值往上）
+        */
+
+        #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+            --people-scale: 0.80;
+            --people-x: 18%;
+            --people-y: 14%;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap {
+            isolation: isolate;
+            background: #d2e9ff;
+        }
+
+        /* 背景層：完整鋪滿，固定不移動 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-background-image {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            opacity: 0;
+            transform: none;
+            animation: heroBackgroundOpening 1.45s ease-out .12s forwards;
+        }
+
+        /* 人物層：與背景使用相同畫布尺寸，但可獨立縮放及位移 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 104%;
+            object-fit: cover;
+            object-position: center center;
+            opacity: 0;
+            transform-origin: center center;
+            animation: heroPeopleOpening 1.45s ease-out .22s forwards;
+        }
+
+        /* 漸層遮罩位於兩張圖片上方、文字下方 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap::after {
+            z-index: 2;
+        }
+
+        @keyframes heroBackgroundOpening {
+            from {
+                opacity: 0;
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroPeopleOpening {
+            from {
+                opacity: 0;
+                transform: translate(var(--people-x), var(--people-y))
+                           scale(calc(var(--people-scale) + .06));
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(var(--people-x), var(--people-y))
+                           scale(var(--people-scale));
+                filter: blur(0);
+            }
+        }
+
+        /* 手機版：沿用雙圖層構圖，人物仍可獨立調整 */
+        @media (max-width: 800px) {
+            #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+                --people-scale: 0.96;
+                --people-x: 3%;
+                --people-y: 0%;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap {
+                position: absolute;
+                top: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                height: 66.6667vw;
+                max-height: none;
+                overflow: hidden;
+                background: #d2e9ff;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-background-image,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center center;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+                padding-top: calc(66.6667vw + 24px);
+            }
+
+            @keyframes heroBackgroundOpening {
+                from {
+                    opacity: 0;
+                    filter: blur(5px);
+                }
+                to {
+                    opacity: 1;
+                    filter: blur(0);
+                }
+            }
+
+            @keyframes heroPeopleOpening {
+                from {
+                    opacity: 0;
+                    transform: translate(var(--people-x), var(--people-y))
+                               scale(calc(var(--people-scale) + .04));
+                    filter: blur(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(var(--people-x), var(--people-y))
+                               scale(var(--people-scale));
+                    filter: blur(0);
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #topFeatureCarousel .top-feature-slide:first-child .hero-background-image,
+            #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+                opacity: 1;
+                animation: none;
+                filter: none;
+            }
+
+            #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+                transform: translate(var(--people-x), var(--people-y))
+                           scale(var(--people-scale));
+            }
+        }
+    </style>
 
 </body>
 </html>

@@ -388,10 +388,116 @@
                 font-size: 21px;
             }
         }
-    </style>
-</head>
+    /* ===== 左上角返回鍵 ===== */
+        .back-button {
+            position: fixed;
+            top: 85px;
+            left: 20px;
+            z-index: 3000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: #1d5963;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
 
-<body>
+        .back-button:hover {
+            background: #347b85;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 800px) {
+            .back-button {
+                top: 80px;
+                left: 12px;
+                padding: 8px 13px;
+                font-size: 14px;
+            }
+        }
+
+        /* ===== Google 地圖 ===== */
+
+.map-section {
+    margin-top: 55px;
+    padding-top: 35px;
+    border-top: 1px solid #e5eeee;
+}
+
+.map-title {
+    color: #1d5963;
+    font-size: 26px;
+    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 5px solid #1d5963;
+}
+
+.map-address {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-link {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 11px 26px;
+    background-color: transparent;
+    color: #1d5963;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.map-link:hover {
+    color: #347b85;
+}
+
+@media (max-width: 800px) {
+    .map-container {
+        height: 300px;
+    }
+
+    .map-title {
+        font-size: 23px;
+    }
+}
+
+    </style> 
+</head> 
+ 
+ 
+<body> 
+
+     <!-- ===== 左上角返回鍵 ===== -->
+    <button class="back-button" onclick="location.href='article4.html'">
+        <span aria-hidden="true">←</span>
+        返回
+    </button>
 
     <!-- ===== 頂部導覽列 ===== -->
 
@@ -436,7 +542,7 @@
             </figure>
 
             <div class="image-caption">
-                ▲（圖說）
+                ▲智慧養殖監控系統開關(攝影/陳姵甄)
             </div>
 
             <!-- ===== 文章正文 ===== -->
@@ -475,7 +581,7 @@
                 </p>
 
                  <figure class="article-image">
-                    <img src="手機遠端監控.jpg">
+                    <img src="白蝦手機監測.jpg">
                 </figure>
                 <div class="image-caption">
                     ▲魚塭養殖狀況可由手機進行遠端監控(攝影/陳姵甄)
@@ -528,6 +634,37 @@
                 <p class="article-ending">
                     目前他也為有意願從事養殖漁業的青年給予幫助，希望能夠幫助他們，就像當年對於這方面迷茫的自己。他也會和當地的區公所舉辦地方創業的計畫，透過這些方式希望青年能夠回流，並且願意嘗試養殖漁業。未來他也希望能夠讓自己的白蝦取得政府的有機生態標籤，雖然目前還很困難，但他相信只要努力，有一天一定可以成功。
                 </p>
+
+                <!-- ===== 台灣寶蝦 Google 地圖 ===== -->
+
+<section class="map-section">
+
+    <h2 class="map-title">地點資訊</h2>
+
+    <p class="map-address">
+        📍 台灣寶蝦<br>
+        嘉義縣義竹鄉平溪村嘉25鄉道85號
+    </p>
+
+    <div class="map-container">
+        <iframe
+            src="https://www.google.com/maps?q=台灣寶蝦生態友善養殖場%2C嘉義縣義竹鄉平溪村嘉25鄉道85號&output=embed&hl=zh-TW"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="台灣寶蝦 Google 地圖">
+        </iframe>
+    </div>
+
+    <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=台灣寶蝦生態友善養殖場%2C嘉義縣義竹鄉平溪村嘉25鄉道85號"
+        target="_blank"
+        rel="noopener noreferrer">
+        📍 點我前往台灣寶蝦
+    </a>
+
+</section>
 
             </div>
 
@@ -587,10 +724,58 @@
                 </ul>
             </li>
 
+            <!-- 漁事知多少 -->
+
             <li>
-                <a href="#紀實影片">
-                    <span>紀實影片</span>
+
+                <a href="testindex.html">
+
+                    <span>漁事知多少</span>
+
                 </a>
+
+            </li>
+
+            <!-- 海底撈撈撈 -->
+
+            <li>
+
+                <a href="game.html">
+
+                    <span>海底撈撈撈</span>
+
+                </a>
+
+            </li>
+
+
+
+            <!-- 新聞報導 -->
+
+            <li>
+
+
+
+                <a href="index.html#documentary">
+
+                    <span>新聞報導</span>
+
+                </a>
+
+            </li>
+
+            <!-- 關於我們 -->
+
+            <li>
+
+
+
+                <a href="index.html#aboutUs">
+
+                    <span>關於我們</span>
+
+                </a>
+
             </li>
 
         </ul>

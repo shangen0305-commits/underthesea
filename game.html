@@ -51,6 +51,58 @@
       animation: fadeInUp 0.6s ease-out forwards;
     }
 
+    /* ==================================================
+       ===== 頂部導覽列：白底、Logo 置中，僅 Logo 可點擊 =====
+    ================================================== */
+    body > nav#quiz-site-header {
+      display: flex !important;
+      position: relative !important;
+      z-index: 1000 !important;
+      width: 100% !important;
+      height: 70px !important;
+      min-height: 70px !important;
+      margin: 0 !important;
+      padding: 0 30px !important;
+      box-sizing: border-box !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    body > nav#quiz-site-header > a#quiz-site-logo {
+      display: flex !important;
+      flex: 0 0 auto !important;
+      width: auto !important;
+      height: 70px !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-decoration: none !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    body > nav#quiz-site-header > a#quiz-site-logo img {
+      display: block !important;
+      width: auto !important;
+      height: 140px !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      object-fit: contain !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
     /* 第一頁 Hero 區塊優化 */
     #hero-section {
       min-height: 100vh;
@@ -455,10 +507,183 @@
       70% { box-shadow: 0 0 0 15px rgba(14, 165, 233, 0); }
       100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
     }
-  </style>
+  
+    /* ===== 手機版 RWD：小螢幕排版優化 ===== */
+    @media (max-width: 767.98px) {
+      html, body {
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden;
+      }
+
+      body > nav#quiz-site-header {
+        height: 60px !important;
+        min-height: 60px !important;
+        padding: 0 12px !important;
+      }
+
+      body > nav#quiz-site-header > a#quiz-site-logo {
+        height: 60px !important;
+      }
+
+      body > nav#quiz-site-header > a#quiz-site-logo img {
+        height: 100px !important;
+        max-width: 90vw !important;
+      }
+
+      section.quiz-page {
+        min-height: calc(100vh - 60px);
+        padding: 24px 14px 32px;
+        align-items: flex-start;
+      }
+
+      section.quiz-page.active-quiz {
+        align-items: flex-start;
+      }
+
+      section.quiz-page > .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      #hero-section {
+        min-height: calc(100vh - 60px);
+        padding: 28px 14px;
+      }
+
+      .main-title {
+        font-size: 25px !important;
+        line-height: 1.5;
+      }
+
+      .main-desc {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .hero-img-container {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      .hero-img-animated {
+        width: 100%;
+        max-height: 34vh;
+        object-fit: contain;
+      }
+
+      .question-title {
+        font-size: 18px !important;
+        line-height: 1.7;
+        padding: 15px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .item-wrapper[data-option] {
+        padding: 13px 14px;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      .item-wrapper[data-option]:hover {
+        transform: none;
+      }
+
+      .option-tag {
+        font-size: 18px !important;
+        min-width: 24px;
+        margin-right: 8px;
+      }
+
+      .option-text {
+        font-size: 16px !important;
+        line-height: 1.6;
+      }
+
+      .quiz-img {
+        width: 100%;
+        max-height: 34vh;
+        object-fit: contain;
+        margin-bottom: 8px;
+      }
+
+      .result-text {
+        padding: 18px 16px;
+      }
+
+      .result-title {
+        font-size: 23px !important;
+        line-height: 1.5;
+      }
+
+      .result-text p {
+        font-size: 16px !important;
+        line-height: 1.8;
+      }
+
+      .prev-btn-wrapper {
+        margin-top: 22px;
+        justify-content: flex-end;
+      }
+
+      .btn-prev-question {
+        min-height: 42px;
+        padding: 8px 17px;
+      }
+
+      .back-button {
+        top: 70px !important;
+        left: 10px !important;
+        padding: 7px 12px !important;
+        font-size: 13px !important;
+      }
+
+      .ocean-fish {
+        transform: scale(0.75);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .main-title {
+        font-size: 22px !important;
+      }
+
+      .main-desc {
+        font-size: 15px;
+      }
+
+      .question-title {
+        font-size: 17px !important;
+        padding: 13px;
+      }
+
+      .option-text {
+        font-size: 15px !important;
+      }
+
+      .result-title {
+        font-size: 21px !important;
+      }
+    }
+
+</style>
 
 </head>
 <body>
+
+   <!-- ===== 頂部導覽列 ===== -->
+
+    <nav id="quiz-site-header" aria-label="網站頂部導覽列">
+
+        <a id="quiz-site-logo" href="index.html" aria-label="返回首頁">
+            <img src="圖片logo.png" alt="浪下真相">
+        </a>
+
+    </nav>
+
 
   <!-- 全局海洋背景氛圍特效容器 -->
   <div class="ocean-decor-container" id="ocean-container">
@@ -830,6 +1055,7 @@
       </div>
     </div>
   </div>
+   
 </section>
 
 <!-- 結果頁 4：河豚 (D) -->

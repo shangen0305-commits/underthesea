@@ -25,6 +25,8 @@
             font-family: "我的網站字體"; 
             src: url("rounded-l-mgenplus-2c-heavy.ttf") format("truetype"); 
         } 
+
+
  
  
         /* ===== 頂部導覽列 ===== */ 
@@ -484,12 +486,51 @@
             }
 
         }
+           
+            /* ===== 左上角返回鍵 ===== */
+        .back-button {
+            position: fixed;
+            top: 85px;
+            left: 20px;
+            z-index: 3000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: #1d5963;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
 
+        .back-button:hover {
+            background: #347b85;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 800px) {
+            .back-button {
+                top: 80px;
+                left: 12px;
+                padding: 8px 13px;
+                font-size: 14px;
+            }
+        }
     </style> 
 </head> 
  
  
 <body> 
+        <!-- ===== 左上角返回鍵 ===== -->
+    <button class="back-button" onclick="location.href='index.html'">
+        <span aria-hidden="true">←</span>
+        返回
+    </button>
  
  
     <!-- ================================================== 
@@ -704,16 +745,58 @@
  
  
  
-            <!-- 紀實影片 --> 
- 
-            <li> 
- 
-                <a href="#紀實影片"> 
- 
-                    <span>紀實影片</span> 
- 
-                </a> 
- 
+            <!-- 漁事知多少 -->
+
+            <li>
+
+                <a href="testindex.html">
+
+                    <span>漁事知多少</span>
+
+                </a>
+
+            </li>
+
+            <!-- 海底撈撈撈 -->
+
+            <li>
+
+                <a href="game.html">
+
+                    <span>海底撈撈撈</span>
+
+                </a>
+
+            </li>
+
+
+
+            <!-- 新聞報導 -->
+
+            <li>
+
+
+
+                <a href="index.html#documentary">
+
+                    <span>新聞報導</span>
+
+                </a>
+
+            </li>
+
+            <!-- 關於我們 -->
+
+            <li>
+
+
+
+                <a href="index.html#aboutUs">
+
+                    <span>關於我們</span>
+
+                </a>
+
             </li> 
  
  

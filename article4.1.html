@@ -24,7 +24,9 @@
             font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
             background-color: #f5f8f8;
             color: #333;
+       
         }
+
 
 
         /* ===== 網站下載字體 ===== */
@@ -629,13 +631,119 @@
             }
 
         }
+        
+        /* ===== 左上角返回鍵 ===== */
+        .back-button {
+            position: fixed;
+            top: 85px;
+            left: 20px;
+            z-index: 3000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: #1d5963;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
 
+        .back-button:hover {
+            background: #347b85;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 800px) {
+            .back-button {
+                top: 80px;
+                left: 12px;
+                padding: 8px 13px;
+                font-size: 14px;
+            }
+        }
+
+        /* ==================================================
+   ===== Google 地圖 =====
+   ================================================== */
+
+.map-section {
+    margin-top: 55px;
+    padding-top: 35px;
+    border-top: 1px solid #e5eeee;
+}
+
+.map-title {
+    color: #1d5963;
+    font-size: 26px;
+    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 5px solid #1d5963;
+}
+
+.map-address {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-link {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 11px 26px;
+    background-color: transparent;
+    color: #1d5963;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.map-link:hover {
+    color: #1d5963;
+}
+
+@media (max-width: 800px) {
+    .map-container {
+        height: 300px;
+    }
+
+    .map-title {
+        font-size: 23px;
+    }
+}
     </style>
 
 </head>
 
 
 <body>
+     <!-- ===== 左上角返回鍵 ===== -->
+    <button class="back-button" onclick="location.href='article5.html'">
+        <span aria-hidden="true">←</span>
+        返回
+    </button>
 
 
     <!-- ==================================================
@@ -824,6 +932,36 @@
                     除了產品開發，柯林魚場也掌握從育種、養殖到包裝的生產流程，形成一條龍的經營模式。養殖出的漁獲除了製作加工食品，也能供應餐廳，讓產品經營模式更加多元。對許智越而言，從既有產業基礎出發，思考如何延伸漁獲的價值，也讓一尾香魚有更多被消費與認識的可能。
                 </p>
 
+                <!-- ===== 柯林漁場 Google 地圖 ===== -->
+<section class="map-section">
+
+    <h2 class="map-title">地點資訊</h2>
+
+    <p class="map-address">
+        📍 柯林漁場<br>
+        宜蘭縣冬山鄉柯林村柯林一路451號
+    </p>
+
+    <div class="map-container">
+        <iframe
+            src="https://www.google.com/maps?q=柯林漁廠%2C宜蘭縣冬山鄉柯林一路451號&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="柯林漁場 Google 地圖">
+        </iframe>
+    </div>
+
+    <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=柯林漁廠%2C宜蘭縣冬山鄉柯林一路451號"
+        target="_blank"
+        rel="noopener noreferrer">
+        📍 點我前往柯林漁場
+    </a>
+
+</section>
+
 
             </div>
 
@@ -953,13 +1091,55 @@
 
 
 
-            <!-- ===== 紀實影片 ===== -->
+            <!-- 漁事知多少 -->
 
             <li>
 
-                <a href="#紀實影片">
+                <a href="testindex.html">
 
-                    <span>紀實影片</span>
+                    <span>漁事知多少</span>
+
+                </a>
+
+            </li>
+
+            <!-- 海底撈撈撈 -->
+
+            <li>
+
+                <a href="game.html">
+
+                    <span>海底撈撈撈</span>
+
+                </a>
+
+            </li>
+
+
+
+            <!-- 新聞報導 -->
+
+            <li>
+
+
+
+                <a href="index.html#documentary">
+
+                    <span>新聞報導</span>
+
+                </a>
+
+            </li>
+
+            <!-- 關於我們 -->
+
+            <li>
+
+
+
+                <a href="index.html#aboutUs">
+
+                    <span>關於我們</span>
 
                 </a>
 
