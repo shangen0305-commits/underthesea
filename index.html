@@ -3446,5 +3446,223 @@ county-frame            color: #1d5963;
         }
     </style>
 
+
+
+    <!-- ===== 手機版專用主視覺背景圖（使用者提供素材）===== -->
+    <style>
+      @media screen and (max-width: 800px) {
+        /* 手機主視覺使用獨立背景圖；桌機版設定完全不變 */
+        #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+          position: relative !important;
+          display: block !important;
+          width: 100% !important;
+          height: auto !important;
+          min-height: 680px !important;
+          max-height: none !important;
+          overflow: hidden !important;
+          background-color: #fff !important;
+          background-image: url("手機版主視覺背景.png") !important;
+          background-repeat: no-repeat !important;
+          background-position: center top !important;
+          background-size: 100% 100% !important;
+        }
+
+        /* 原本桌機版背景圖不在手機顯示，避免兩張背景互相覆蓋 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-background-image {
+          display: none !important;
+        }
+
+        /* 圖層容器全幅透明，人物插畫獨立放在最下方 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap {
+          position: absolute !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          overflow: hidden !important;
+          background: transparent !important;
+          pointer-events: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-image-wrap::after {
+          display: none !important;
+          content: none !important;
+          background: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+          position: absolute !important;
+          inset: auto 0 0 0 !important;
+          display: block !important;
+          width: 100% !important;
+          height: 43% !important;
+          max-height: none !important;
+          object-fit: contain !important;
+          object-position: center bottom !important;
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+
+        /* 文字留在上方白色區域，不遮擋下方人物 */
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+          position: relative !important;
+          z-index: 5 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          justify-content: flex-start !important;
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 42px 9% 0 !important;
+          color: #333 !important;
+          background: transparent !important;
+          animation: none !important;
+          text-decoration: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-site-name {
+          margin: 0 0 22px !important;
+          padding: 0 !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          color: #333 !important;
+          font-size: clamp(23px, 6vw, 30px) !important;
+          font-weight: 400 !important;
+          letter-spacing: 1px !important;
+          backdrop-filter: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1 {
+          margin: 0 0 17px !important;
+          color: #333 !important;
+          font-size: clamp(23px, 6vw, 32px) !important;
+          font-weight: 400 !important;
+          line-height: 1.45 !important;
+          letter-spacing: 0 !important;
+          text-shadow: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy p {
+          max-width: 100% !important;
+          margin: 0 !important;
+          color: #444 !important;
+          font-size: 14px !important;
+          line-height: 1.8 !important;
+          text-shadow: none !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-read-more {
+          margin-top: 18px !important;
+          padding: 0 !important;
+          border: 0 !important;
+          color: #333 !important;
+          font-size: 16px !important;
+          font-weight: 400 !important;
+          letter-spacing: 0 !important;
+        }
+
+        /* 手機輪播控制維持透明，不產生額外底板 */
+        #topFeatureCarousel .top-feature-controls {
+          right: 50% !important;
+          bottom: 8px !important;
+          left: auto !important;
+          padding: 0 !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          box-shadow: none !important;
+          transform: translateX(50%) !important;
+        }
+        #topFeatureCarousel .top-feature-controls > button {
+          border: 0 !important;
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+      }
+
+      @media screen and (max-width: 420px) {
+        #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+          min-height: 650px !important;
+        }
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+          padding: 34px 8% 0 !important;
+        }
+        #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+          height: 42% !important;
+        }
+      }
+    </style>
+
+
+
+    <!-- ==========================================================
+         手機版主視覺｜獨立格式設定區
+         後續要調整手機版主視覺，優先修改下方 :root 變數即可。
+         背景圖片檔名：手機版主視覺背景.png
+         請將此 PNG 與本 HTML 放在同一個資料夾。
+         本區設定只作用於手機版，不影響電腦版。
+         ========================================================== -->
+    <style>
+      @media screen and (max-width: 800px) {
+        #topFeatureCarousel .top-feature-slide:first-child {
+          /* ===== 可獨立調整的手機版主視覺參數 ===== */
+          --mobile-hero-height: 680px;             /* 主視覺總高度 */
+          --mobile-hero-bg-size: 100% 100%;        /* 背景圖尺寸：可改 cover 或 contain */
+          --mobile-hero-bg-position: center top;   /* 背景圖位置 */
+          --mobile-hero-copy-top: 42px;            /* 文字區距離頂端 */
+          --mobile-hero-copy-side: 9%;             /* 文字區左右留白 */
+          --mobile-hero-title-size: clamp(23px, 6vw, 32px); /* 主標題大小 */
+          --mobile-hero-body-size: 14px;           /* 介紹文字大小 */
+          --mobile-hero-people-height: 43%;        /* 人物插畫高度 */
+          --mobile-hero-people-bottom: 0px;        /* 人物插畫距離底部 */
+          --mobile-hero-people-position: center bottom; /* 人物對齊位置 */
+          --mobile-hero-controls-bottom: 8px;      /* 輪播按鈕距離底部 */
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .home-hero {
+          height: auto !important;
+          min-height: var(--mobile-hero-height) !important;
+          background-image: url("手機版主視覺背景.png") !important;
+          background-repeat: no-repeat !important;
+          background-position: var(--mobile-hero-bg-position) !important;
+          background-size: var(--mobile-hero-bg-size) !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy {
+          padding: var(--mobile-hero-copy-top) var(--mobile-hero-copy-side) 0 !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy h1 {
+          font-size: var(--mobile-hero-title-size) !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-copy p {
+          font-size: var(--mobile-hero-body-size) !important;
+        }
+
+        #topFeatureCarousel .top-feature-slide:first-child .hero-people-image {
+          height: var(--mobile-hero-people-height) !important;
+          bottom: var(--mobile-hero-people-bottom) !important;
+          object-position: var(--mobile-hero-people-position) !important;
+        }
+
+        #topFeatureCarousel .top-feature-controls {
+          bottom: var(--mobile-hero-controls-bottom) !important;
+        }
+      }
+
+      @media screen and (max-width: 420px) {
+        #topFeatureCarousel .top-feature-slide:first-child {
+          --mobile-hero-height: 650px;
+          --mobile-hero-copy-top: 34px;
+          --mobile-hero-copy-side: 8%;
+          --mobile-hero-people-height: 42%;
+        }
+      }
+    </style>
+
 </body>
 </html>
